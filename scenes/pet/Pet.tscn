@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3 uid="uid://deskypet_pet"]
+
+[ext_resource type="Script" path="res://scripts/pet/Pet.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/pet/AnimationController.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/pet/BehaviorController.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/pet/WalkAreaController.gd" id="4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_default"]
+size = Vector2(96, 96)
+
+[node name="Pet" type="Area2D"]
+input_pickable = true
+script = ExtResource("1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_default")
+
+[node name="NameLabel" type="Label" parent="."]
+visible = false
+offset_left = -60.0
+offset_top = -130.0
+offset_right = 60.0
+offset_bottom = -104.0
+text = "Mascota"
+horizontal_alignment = 1
+
+[node name="ContextMenu" type="PopupMenu" parent="."]
+
+[node name="AnimationController" type="Node" parent="."]
+script = ExtResource("2")
+
+[node name="BehaviorController" type="Node" parent="."]
+script = ExtResource("3")
+
+[node name="WalkAreaController" type="Node" parent="."]
+script = ExtResource("4")
